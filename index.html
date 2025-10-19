@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário Ultra Customizável</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin: auto 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 28px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  input, textarea, select {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  #addFieldBtn {
+    background: #f0f0f0;
+    color: #333;
+    flex: 1;
+    min-width: 150px;
+  }
+
+  #addFieldBtn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+  }
+
+  #submitBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    flex: 1;
+    min-width: 150px;
+  }
+
+  #submitBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  #submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .open-sheet-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: #fff;
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .open-sheet-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+  }
+
+  .remove-btn {
+    background: #ff6b6b;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .remove-btn:hover {
+    background: #ee5a52;
+    transform: scale(1.05);
+  }
+
+  #msg {
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    min-height: 20px;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .success { color: #27ae60; background: #d5f4e6; }
+  .error { color: #e74c3c; background: #fadbd8; }
+  .info { color: #3498db; background: #d6eaf8; }
+
+  .data-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #f0f0f0;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  tr:hover {
+    background: #f9f9f9;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: #999;
+    padding: 40px 20px;
+    font-size: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px; }
+    h1 { font-size: 24px; }
+    .btn-group { flex-direction: column; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📋 Formulário Customizável</h1>
+  <p class="subtitle">Crie, personalize e envie seus dados facilmente</p>
+  
+  <form id="dataForm"></form>
+
+  <div class="btn-group">
+    <button id="addFieldBtn">➕ Adicionar Campo</button>
+    <button type="submit" id="submitBtn">✉️ Enviar Dados</button>
+    <button class="open-sheet-btn" onclick="abrirPlanilha()">📊 Abrir Planilha</button>
+  </div>
+  
+  <p id="msg"></p>
+</div>
+
+<div class="container data-section">
+  <h2>📊 Dados Enviados</h2>
+  <table id="dataTable">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbxSUsVkeLNbL787ZetPgIYDpAOD-HuwWY7_tnUXFjV2c4FL89y2tFENC6aXzUYlyToAdw/exec";
+const form = document.getElementById("dataForm");
+const tableHead = document.getElementById("tableHead");
+const tableBody = document.getElementById("tableBody");
+const msg = document.getElementById("msg");
+const addFieldBtn = document.getElementById("addFieldBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+let fields = [
+  {name: "Nome", type: "text", required: true},
+  {name: "Email", type: "email", required: false}
+];
+
+function showMessage(text, type = "info") {
+  msg.textContent = text;
+  msg.className = type;
+  setTimeout(() => { msg.textContent = ""; msg.className = ""; }, 5000);
+}
+
+function renderForm() {
+  form.innerHTML = "";
+  fields.forEach((f, idx) => {
+    const container = document.createElement("div");
+    container.className = "form-group";
+
+    const input = document.createElement(f.type === "textarea" ? "textarea" : "input");
+    input.name = f.name;
+    input.placeholder = f.name;
+    input.required = f.required;
+    if(f.type !== "textarea") input.type = f.type;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "🗑️";
+    removeBtn.className = "remove-btn";
+    removeBtn.onclick = (e) => { 
+      e.preventDefault();
+      fields.splice(idx, 1); 
+      renderForm(); 
+    };
+
+    container.appendChild(input);
+    if(fields.length > 1) container.appendChild(removeBtn);
+    form.appendChild(container);
+  });
+}
+renderForm();
+
+addFieldBtn.onclick = (e) => {
+  e.preventDefault();
+  const fieldName = prompt("Nome do campo:");
+  if(!fieldName) return;
+  const fieldType = prompt("Tipo do campo (text, email, number, textarea):", "text") || "text";
+  const required = confirm("Este campo será obrigatório?");
+  fields.push({name: fieldName, type: fieldType, required: required});
+  renderForm();
+}
+
+submitBtn.onclick = async (e) => {
+  e.preventDefault();
+  
+  if(!form.checkValidity()) {
+    showMessage("⚠️ Preencha todos os campos obrigatórios!", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  showMessage("⏳ Enviando dados...", "info");
+
+  try {
+    const formData = new FormData(form);
+    
+    const response = await fetch(scriptURL, { 
+      method: "POST", 
+      body: formData,
+      mode: 'no-cors'
+    });
+
+    showMessage("✅ Dados enviados com sucesso!", "success");
+    addRowToTable(formData);
+    form.reset();
+    
+  } catch (err) {
+    console.error("Erro:", err);
+    showMessage("❌ Erro ao enviar! Verifique sua conexão.", "error");
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+function addRowToTable(formData) {
+  if(!tableHead.innerHTML){
+    const trHead = document.createElement("tr");
+    fields.forEach(f => { 
+      let th = document.createElement("th"); 
+      th.textContent = f.name; 
+      trHead.appendChild(th); 
+    });
+    let thDate = document.createElement("th"); 
+    thDate.textContent = "📅 Data/Hora"; 
+    trHead.appendChild(thDate);
+    tableHead.appendChild(trHead);
+  }
+
+  const tr = document.createElement("tr");
+  fields.forEach(f => {
+    const td = document.createElement("td");
+    td.textContent = formData.get(f.name) || "";
+    tr.appendChild(td);
+  });
+
+  const tdDate = document.createElement("td");
+  tdDate.textContent = new Date().toLocaleString('pt-BR');
+  tr.appendChild(tdDate);
+  
+  tableBody.insertBefore(tr, tableBody.firstChild);
+}
+
+function carregarDados() {
+  fetch(scriptURL, { mode: 'no-cors' })
+  .then(res => res.json().catch(() => []))
+  .then(data => {
+    if(!Array.isArray(data) || data.length === 0) {
+      if(!tableHead.innerHTML) {
+        const empty = document.createElement("tr");
+        empty.innerHTML = `<td colspan="100%" class="empty-state">Nenhum dado enviado ainda</td>`;
+        tableBody.appendChild(empty);
+      }
+      return;
+    }
+
+    if(!tableHead.innerHTML){
+      const trHead = document.createElement("tr");
+      Object.keys(data[0]).forEach(key => { 
+        let th = document.createElement("th"); 
+        th.textContent = key; 
+        trHead.appendChild(th); 
+      });
+      tableHead.appendChild(trHead);
+    }
+
+    data.forEach(item => {
+      const tr = document.createElement("tr");
+      Object.values(item).forEach(val => {
+        const td = document.createElement("td"); 
+        td.textContent = val || ""; 
+        tr.appendChild(td);
+      });
+      tableBody.appendChild(tr);
+    });
+  }).catch(err => console.error("Erro ao carregar:", err));
+}
+
+window.onload = carregarDados;
+
+function abrirPlanilha() {
+  window.open("https://docs.google.com/spreadsheets/d/15-XnHRyT30H2h6DBr2kWi1-Th_LfhkamQtLrlKs7DSg/edit", "_blank");
+}
+</script>
+
+</body>
+</html>
